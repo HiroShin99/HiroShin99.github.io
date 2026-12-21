@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/raleway';
+import '@fontsource-variable/merriweather-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profil } from '../data/profil';
+interface Props { judul?: string; deskripsi: string; indeks?: boolean }
+const { judul, deskripsi, indeks = true } = Astro.props;
+const judulPenuh = judul ? `${judul} | ${profil.merek}` : `${profil.nama} | ${profil.merek}`;
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+const pratinjau = new URL('/pratinjau.jpg', Astro.site).href;
+---
+<!doctype html>
+<html lang="id" data-tema="gelap">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulPenuh}</title>
+    <meta name="description" content={deskripsi} />
+    {indeks ? <link rel="canonical" href={kanonik} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={profil.merek} />
+    <meta property="og:title" content={judulPenuh} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={pratinjau} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Logo ${profil.merek}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      // Dijalankan sebelum halaman tampil supaya tema tidak berkedip
+      document.documentElement.classList.add('js');
+      try { if (localStorage.getItem('tema') === 'terang') document.documentElement.dataset.tema = 'terang'; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="lewati" href="#isi">Langsung ke isi</a>
+    <Header />
+    <main id="isi" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

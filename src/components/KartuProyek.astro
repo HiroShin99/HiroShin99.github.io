@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { labelJenis, labelKategori } from '../data/label';
+interface Props { proyek: CollectionEntry<'proyek'> }
+const { proyek } = Astro.props;
+const d = proyek.data;
+const sampul = d.galeri.filter((g) => g.sampul).slice(0, d.bingkai === 'hp' ? 2 : 1);
+---
+<article class="kartu" data-kategori={d.kategori}>
+  <div class="panggung" style={`background:${d.warna}`}>
+    {sampul.map((g) => <div class={d.bingkai}><Image src={g.gambar} alt={g.alt} widths={d.bingkai === 'hp' ? [190, 360] : [480, 800, 1100]} sizes={d.bingkai === 'hp' ? '190px' : '(max-width: 860px) 85vw, 480px'} /></div>)}
+  </div>
+  <div class="isi">
+    <h2>{d.judul}</h2>
+    <p class="jenis">{labelKategori[d.kategori]}, {labelJenis[d.jenis].toLowerCase()}{d.dikembangkan && ', dalam pengembangan'}</p>
+    <p>{d.ringkasan}</p>
+    <a class="tombol garis" href={`/proyek/${proyek.id}/`}>Lihat {d.judul}</a>
+  </div>
+</article>

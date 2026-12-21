@@ -1,0 +1,34 @@
+---
+import Merek from './Merek.astro';
+const menu = [['/', 'Beranda'], ['/proyek/', 'Proyek'], ['/tentang/', 'Tentang'], ['/kontak/', 'Kontak']];
+const jalur = Astro.url.pathname;
+const aktif = (url: string) => (url === '/' ? jalur === '/' : jalur.startsWith(url));
+---
+<header class="kepala"><div class="wadah">
+  <Merek />
+  <nav aria-label="Menu utama"><ul class="menu" id="menu">
+    {menu.map(([url, nama]) => <li><a href={url} aria-current={aktif(url) ? 'page' : undefined}>{nama}</a></li>)}
+  </ul></nav>
+  <button class="ikon" id="tema" type="button" aria-label="Ganti tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button>
+  <button class="ikon buka-menu" id="tombol-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<script>
+  const akar = document.documentElement;
+  const tema = document.querySelector<HTMLButtonElement>('#tema')!;
+  const labelTema = () => tema.setAttribute('aria-label', `Ganti ke tema ${akar.dataset.tema === 'gelap' ? 'terang' : 'gelap'}`);
+  labelTema();
+  tema.addEventListener('click', () => {
+    akar.dataset.tema = akar.dataset.tema === 'gelap' ? 'terang' : 'gelap';
+    try { localStorage.setItem('tema', akar.dataset.tema); } catch { /* penyimpanan diblokir: tema tetap berganti untuk halaman ini */ }
+    labelTema();
+  });
+
+  const menu = document.querySelector('#menu')!;
+  const tombol = document.querySelector<HTMLButtonElement>('#tombol-menu')!;
+  const atur = (buka: boolean) => { menu.classList.toggle('buka', buka); tombol.setAttribute('aria-expanded', String(buka)); };
+  tombol.addEventListener('click', () => atur(!menu.classList.contains('buka')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('buka')) { atur(false); tombol.focus(); }
+  });
+</script>

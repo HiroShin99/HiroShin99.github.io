@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Dasar from '../../layouts/Dasar.astro';
+import { labelJenis } from '../../data/label';
+export async function getStaticPaths() {
+  return (await getCollection('proyek')).map((proyek) => ({ params: { id: proyek.id }, props: { proyek } }));
+}
+const { proyek } = Astro.props;
+const d = proyek.data;
+const { Content } = await render(proyek);
+const fakta = [
+  ['Jenis', labelJenis[d.jenis]],
+  ...(d.dikembangkan ? [['Status', 'Dalam pengembangan']] : []),
+  ['Platform', d.platform], ['Dibuat dengan', d.teknologi.join(', ')], ['Tahun', d.tahun],
+];
+---
+<Dasar judul={d.judul} deskripsi={d.pembuka}>
+  <section class="atas bagian"><div class="wadah">
+    <a class="balik" href="/proyek/">Semua proyek</a>
+    <h1>{d.judul}</h1>
+    <p>{d.pembuka}</p>
+    <div class:list={['pameran', { lebar: d.bingkai === 'layar' }]} style={`background:${d.warna}`} tabindex="0" role="group" aria-label={`Layar ${d.judul}`}>
+      {d.galeri.map((g) => <figure><div class={d.bingkai}><Image src={g.gambar} alt={g.alt} widths={d.bingkai === 'hp' ? [240, 360, 480] : [480, 800, 1100]} sizes={d.bingkai === 'hp' ? '240px' : '(max-width: 860px) 85vw, 520px'} /></div><figcaption>{g.judul}</figcaption></figure>)}
+    </div>
+    <div class="dua">
+      <div class="cerita"><Content /></div>
+      <dl class="fakta">{fakta.map(([nama, isi]) => <div><dt>{nama}</dt><dd>{isi}</dd></div>)}</dl>
+    </div>
+  </div></section>
+</Dasar>

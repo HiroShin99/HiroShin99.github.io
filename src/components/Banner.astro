@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/foto-setengah-badan.jpg';
+import Ikon from './Ikon.astro';
+import { profil, tautanWhatsApp } from '../data/profil';
+---
+<section class="banner tampil">
+  <svg class="ombak" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C240 0 420 190 720 130S1200 20 1440 90V300H0Z"/></svg>
+  <div class="wadah">
+    <div>
+      <h1>{profil.nama}</h1>
+      <p class="peran">{profil.peran}</p>
+      <p class="slogan">{profil.slogan}</p>
+      <div class="aksi"><a class="tombol" href={tautanWhatsApp}>Chat WhatsApp</a><a class="tombol garis" href="/proyek/">Lihat proyek</a></div>
+    </div>
+    <div class="potret">
+      <Image src={foto} alt={`Foto ${profil.nama}`} widths={[360, 540, 720]} sizes="(max-width: 460px) 70vw, 360px" loading="eager" fetchpriority="high" />
+      <svg class="kuas" viewBox="0 0 400 400" aria-hidden="true">
+        <path class="k1" d="M200 14C97 14 14 97 14 200c0 34 9 66 25 94C29 264 26 232 31 200 42 108 112 36 204 30c40-3 78 6 108 22C280 27 242 14 200 14Z"/>
+        <path class="k1" d="M386 214c-6 88-72 158-158 170-22 3-46 2-66-3 26 2 54-1 78-10 66-22 118-78 130-146 3-20 3-38 0-56 12 12 17 28 16 45Z"/>
+        <path class="k2" d="M258 27c66 22 116 80 126 152-14-62-62-116-130-140-20-7-38-10-56-10 20-6 40-7 60-2Z"/>
+        <path class="k2" d="M46 306c32 48 84 78 142 80-50-8-96-36-126-80-10-14-18-30-23-46-3 16-1 32 7 46Z"/>
+      </svg>
+      <span class="tek"><Ikon nama="android" /></span><span class="tek"><Ikon nama="web" /></span><span class="tek"><Ikon nama="data" /></span><span class="tek"><Ikon nama="desktop" /></span>
+    </div>
+  </div>
+</section>

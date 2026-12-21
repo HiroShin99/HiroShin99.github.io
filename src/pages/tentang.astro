@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/foto-setengah-badan.jpg';
+import Dasar from '../layouts/Dasar.astro';
+import { keahlian, pengalaman, profil, proyekSebelumnya } from '../data/profil';
+---
+<Dasar judul="Tentang" deskripsi={`Profil ${profil.nama}, lulusan Teknologi Informasi yang membuat aplikasi untuk usaha kecil.`}>
+  <section class="atas bagian"><div class="wadah dua">
+    <div class="cerita">
+      <h1>Tentang saya</h1>
+      <p>Saya {profil.nama}, lulusan Teknologi Informasi di {profil.lokasi}. Saya membuat aplikasi untuk usaha kecil dengan nama {profil.merek}.</p>
+      <p>Latar belakang saya di administrasi sistem dan pengelolaan basis data membuat saya memikirkan tampilan sekaligus datanya: tersusun rapi, aman, dan tetap lancar saat catatan usaha makin banyak.</p>
+      <h2>Pengalaman kerja</h2>
+      {pengalaman.map((k) => <><p><strong>{k.posisi}</strong><br />{k.tempat}, <span class="redup">{k.waktu}</span></p><p>{k.tugas}</p></>)}
+      <h2>Pendidikan dan sertifikasi</h2>
+      <ul>{profil.pendidikan.map((p) => <li>{p.nama}{p.keterangan && <span class="redup">, {p.keterangan}</span>}</li>)}</ul>
+      <h2>Keahlian</h2>
+      <ul>{keahlian.map((k) => <li>{k.bidang}: <span class="redup">{k.alat}</span></li>)}</ul>
+      <h2>Proyek sebelumnya</h2>
+      <ul>{proyekSebelumnya.map((k) => <li>{k.nama} ({k.tahun}): <span class="redup">{k.alat}</span></li>)}</ul>
+      <p><a href="/proyek/">Lihat proyek terbaru</a></p>
+    </div>
+    <Image class="tentang-foto" src={foto} alt={`Foto ${profil.nama}`} widths={[360, 540, 720]} sizes="(max-width: 860px) 90vw, 420px" loading="eager" />
+  </div></section>
+</Dasar>

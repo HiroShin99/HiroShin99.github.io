@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Dasar from '../layouts/Dasar.astro';
+import Banner from '../components/Banner.astro';
+import Ikon from '../components/Ikon.astro';
+import KartuProyek from '../components/KartuProyek.astro';
+import { jasa, langkah } from '../data/jasa';
+import { profil, tautanWhatsApp } from '../data/profil';
+const unggulan = (await getCollection('proyek', (p) => p.data.unggulan)).sort((a, b) => a.data.urutan - b.data.urutan);
+---
+<Dasar deskripsi={`${profil.nama} membuat aplikasi Android, website, dan aplikasi desktop untuk UMKM. Konsultasi awal gratis.`}>
+  <Banner />
+  <section class="bagian"><div class="wadah">
+    <h2 class="judul">Yang bisa saya buatkan</h2>
+    <ul class="jasa">{jasa.map((j) => <li><Ikon nama={j.ikon} /><h3>{j.nama}</h3><p class="redup">{j.isi}</p></li>)}</ul>
+  </div></section>
+  <section class="bagian rapat"><div class="wadah">
+    <h2 class="judul">Proyek</h2>
+    <div class="proyek">{unggulan.map((p) => <KartuProyek proyek={p} />)}</div>
+    <p class="semua"><a class="tombol garis" href="/proyek/">Lihat semua proyek</a></p>
+  </div></section>
+  <section class="bagian rapat"><div class="wadah">
+    <h2 class="judul">Cara kerja</h2>
+    <ol class="langkah">{langkah.map((l) => <li><h3>{l.nama}</h3><p class="redup">{l.isi}</p></li>)}</ol>
+  </div></section>
+  <section class="ajakan"><div class="wadah">
+    <div><h2>Usaha Anda butuh aplikasi seperti apa?</h2><p class="redup">Ceritakan saja dulu, nanti saya bantu memilih yang pas.</p></div>
+    <a class="tombol" href={tautanWhatsApp}>Chat WhatsApp</a>
+  </div></section>
+</Dasar>

@@ -1,0 +1,22 @@
+---
+import { profil } from '../data/profil';
+import { jasa } from '../data/jasa';
+---
+<form id="form" data-nomor={profil.whatsapp} data-panggilan={profil.panggilan}>
+  <label>Nama<input name="nama" autocomplete="name" required maxlength="80" /></label>
+  <label>Yang dibutuhkan<select name="jasa">{jasa.map((j) => <option>{j.nama}</option>)}<option>Belum tahu, ingin konsultasi</option></select></label>
+  <label>Cerita singkat<textarea name="pesan" rows="5" required maxlength="1000"></textarea></label>
+  <div><button class="tombol" type="submit" disabled={!profil.whatsapp}>Buka WhatsApp</button></div>
+  {!profil.whatsapp && <p>Nomor WhatsApp belum diisi di src/data/profil.ts.</p>}
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const pesan = `Halo ${form.dataset.panggilan}, saya ${d.get('nama')}.\nSaya butuh: ${d.get('jasa')}.\n\n${d.get('pesan')}`;
+    // Pindah di tab yang sama supaya tidak diblokir sebagai pop-up
+    location.href = `https://wa.me/${form.dataset.nomor}?text=${encodeURIComponent(pesan)}`;
+  });
+</script>

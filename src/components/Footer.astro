@@ -1,0 +1,9 @@
+---
+import Merek from './Merek.astro';
+import { profil } from '../data/profil';
+---
+<footer class="kaki"><div class="wadah">
+  <Merek />
+  <p>{profil.slogan}</p>
+  <p>© {new Date().getFullYear()} {profil.nama}</p>
+</div></footer>

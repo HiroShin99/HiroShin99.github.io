@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Dasar from '../../layouts/Dasar.astro';
+import KartuProyek from '../../components/KartuProyek.astro';
+import { labelSaringan } from '../../data/label';
+const proyek = (await getCollection('proyek')).sort((a, b) => a.data.urutan - b.data.urutan);
+const kategori = [...new Set(proyek.map((p) => p.data.kategori))];
+---
+<Dasar judul="Proyek" deskripsi="Aplikasi, website, dan game buatan HiroDevs, lengkap dengan tampilan layar dan fiturnya.">
+  <section class="atas bagian"><div class="wadah">
+    <h1>Proyek</h1>
+    <p class="redup pengantar">Aplikasi, website, dan game yang saya buat. Buka salah satu untuk melihat layar dan fiturnya.</p>
+    {kategori.length > 1 && (
+      <div class="saringan" role="group" aria-label="Saring proyek">
+        <button class="tombol" type="button" data-saring="" aria-pressed="true">Semua</button>
+        {kategori.map((k) => <button class="tombol" type="button" data-saring={k} aria-pressed="false">{labelSaringan[k]}</button>)}
+      </div>
+    )}
+    <div class="proyek">{proyek.map((p) => <KartuProyek proyek={p} />)}</div>
+  </div></section>
+</Dasar>
+
+<script>
+  const tombol = document.querySelectorAll<HTMLButtonElement>('[data-saring]');
+  tombol.forEach((t) => t.addEventListener('click', () => {
+    tombol.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+    document.querySelectorAll<HTMLElement>('.kartu').forEach((k) => { k.hidden = !!t.dataset.saring && k.dataset.kategori !== t.dataset.saring; });
+  }));
+</script>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env*
+*.jks
+*.keystore
+*.apk
+
+# Catatan kerja, tidak perlu ikut ke repo publik
+docs/
+rancangan/

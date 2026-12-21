@@ -1,0 +1,19 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import FormWhatsApp from '../components/FormWhatsApp.astro';
+import { profil, tautanWhatsApp } from '../data/profil';
+---
+<Dasar judul="Kontak" deskripsi={`Hubungi ${profil.nama} untuk membuat aplikasi atau website usaha Anda. Konsultasi awal gratis.`}>
+  <section class="atas bagian"><div class="wadah">
+    <h1>Ceritakan kebutuhan Anda</h1>
+    <p class="redup pengantar">Isi formulir ini, lalu WhatsApp terbuka dengan pesan yang sudah tersusun. Anda tinggal menekan kirim.</p>
+    <div class="dua">
+      <FormWhatsApp />
+      <dl class="fakta">
+        {profil.whatsapp && <div><dt>WhatsApp</dt><dd><a href={tautanWhatsApp}>+{profil.whatsapp}</a></dd></div>}
+        {profil.email && <div><dt>Email</dt><dd><a href={`mailto:${profil.email}`}>{profil.email}</a></dd></div>}
+        {profil.mediaSosial.map((m) => <div><dt>{m.nama}</dt><dd><a href={m.url}>Buka profil</a></dd></div>)}
+      </dl>
+    </div>
+  </div></section>
+</Dasar>
